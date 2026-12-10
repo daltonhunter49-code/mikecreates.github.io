@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunter Industrial Solutions</title>
+<style>
+:root{--navy:#183153;--blue:#245b91;--line:#cbd5e1;--muted:#526174}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172334;font:16px/1.5 Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:30px 18px;text-align:center}
+header h1{font-size:clamp(22px,4vw,32px);margin:0 0 5px;letter-spacing:.04em}
+header p{margin:0;color:#dbeafe;letter-spacing:.12em;font-size:13px}
+main{max-width:850px;margin:28px auto;padding:0 16px 40px}
+form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,4vw,32px);box-shadow:0 5px 20px #142b4610}
+.notice{color:var(--muted);font-size:13px;margin:0 0 20px}
+section{border-top:1px solid #e2e8f0;padding-top:18px;margin-top:20px}
+h2{font-size:17px;color:var(--navy);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:600;font-size:14px}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #b8c4d2;border-radius:7px;font:inherit;background:#fff}
+textarea{min-height:100px;resize:vertical}.full{grid-column:1/-1}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+button{border:0;border-radius:7px;padding:12px 18px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#e7edf4;color:#172334}
+.small{font-size:12px;color:var(--muted);margin-top:14px}
+.resume-preview{margin-top:12px;padding:14px;border:1px solid #b8c4d2;border-radius:8px;background:#f8fafc}
+.resume-file-name{font-weight:700;overflow-wrap:anywhere}.resume-file-meta{font-size:12px;color:var(--muted);margin-top:3px}
+.resume-pdf{display:block;width:100%;height:420px;margin-top:12px;border:1px solid var(--line);border-radius:6px;background:white}
+.resume-open{display:inline-block;margin-top:8px;color:var(--blue);font-weight:700}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+@media print{body{background:white}header{background:white;color:#172334;padding:12px}header p{color:#526174}main{margin:0;max-width:none}form{border:0;box-shadow:none;padding:0}.actions,.notice{display:none}input,select,textarea{border:0;border-bottom:1px solid #777;border-radius:0;padding:5px 0}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>HUNTER INDUSTRIAL SOLUTIONS</h1><p>EMPLOYMENT APPLICATION</p></header>
+<main>
+<form id="application">
+<p class="notice">Complete the fields that apply. Do not enter Social Security numbers, bank details, or other sensitive financial information.</p>
+<section><h2>1. Applicant Information</h2><div class="grid">
+<label>Full legal name *<input name="full_name" required autocomplete="name"></label>
+<label>Preferred name (optional)<input name="preferred_name"></label>
+<label class="full">Street address<input name="address" autocomplete="street-address"></label>
+<label>City<input name="city" autocomplete="address-level2"></label>
+<label>State<input name="state" autocomplete="address-level1"></label>
+<label>ZIP code<input name="zip" autocomplete="postal-code"></label>
+<label>Phone number *<input name="phone" type="tel" required autocomplete="tel"></label>
+<label>Email address *<input name="email" type="email" required autocomplete="email"></label>
+</div></section>
+<section><h2>2. Position & Availability</h2><div class="grid">
+<label>Position applying for *<input name="position" required></label>
+<label>Date available to start<input name="start_date" type="date"></label>
+<label>Type of work sought<select name="work_type"><option value="">Select one</option><option>Full-time</option><option>Part-time</option><option>Temporary</option><option>Seasonal</option></select></label>
+<label>Desired schedule / hours<input name="schedule"></label>
+<label class="full">Days and times available<textarea name="availability"></textarea></label>
+<label class="full">Schedule limitations (optional)<textarea name="limitations"></textarea></label>
+</div></section>
+<section><h2>3. Resume Upload (Optional)</h2><div class="grid">
+<label class="full">Attach your resume (PDF, DOC, or DOCX)
+<input id="resumeUpload" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+<div id="resumePreview" class="resume-preview" aria-live="polite" hidden></div></label>
+</div><p class="small">You may attach one resume file. Please remove sensitive information that is not needed for an employment application.</p></section>
+<section><h2>4. References (Optional)</h2><div class="grid">
+<label>Reference name and relationship<input name="reference1"></label><label>Reference phone or email<input name="reference1_contact"></label>
+<label>Reference name and relationship<input name="reference2"></label><label>Reference phone or email<input name="reference2_contact"></label>
+</div></section>
+<section><h2>5. Applicant Questions</h2><div class="grid">
+<label class="full">Why are you interested in working at Hunter Industrial Solutions?<textarea name="interest"></textarea></label>
+<label class="full">What skills or experience would you bring to this position?<textarea name="contribution"></textarea></label>
+</div></section>
+<section><h2>6. Applicant Certification</h2>
+<p>I certify that the information I have provided is accurate and complete to the best of my knowledge. I understand that intentionally false or misleading information may affect consideration of my application. I authorize the company to contact the references I have provided, where applicable.</p>
+<div class="grid"><label>Applicant name / signature *<input name="signature" required></label><label>Date *<input name="signed_date" type="date" required></label></div>
+</section>
+<div class="actions"><button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button><button class="secondary" type="reset">Clear form</button></div>
+<p class="small">Important: This form lets applicants select a resume file on their device. It does not upload or transmit the application or resume yet. Connect it to a secure form service or company website before accepting applications.</p>
+</form></main>
+<script>
+(() => {
+const input=document.getElementById("resumeUpload"), preview=document.getElementById("resumePreview");
+if(!input||!preview)return;let objectUrl=null;
+input.addEventListener("change",()=>{
+if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
+preview.replaceChildren();const file=input.files&&input.files[0];if(!file){preview.hidden=true;return;}
+preview.hidden=false;objectUrl=URL.createObjectURL(file);
+const name=document.createElement("div");name.className="resume-file-name";name.textContent="Selected resume: "+file.name;
+const meta=document.createElement("div");meta.className="resume-file-meta";
+const size=file.size<1048576?(file.size/1024).toFixed(1)+" KB":(file.size/1048576).toFixed(2)+" MB";
+meta.textContent=(file.type||"Resume file")+" · "+size;
+const link=document.createElement("a");link.className="resume-open";link.href=objectUrl;link.target="_blank";link.rel="noopener";
+link.textContent=file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf")?"Open PDF in a new tab":"Open or download selected file";
+preview.append(name,meta,link);
+if(file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf")){
+const frame=document.createElement("iframe");frame.className="resume-pdf";frame.title="Resume PDF preview";frame.src=objectUrl;preview.appendChild(frame);
+}else{const note=document.createElement("div");note.className="resume-file-meta";note.textContent="PDF files can be previewed here; Word files are shown by name and can be opened or downloaded.";preview.appendChild(note);}
+});
+document.getElementById("application").addEventListener("reset",()=>{
+if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}preview.replaceChildren();preview.hidden=true;
+});
+})();
+</script>
+</body></html>
